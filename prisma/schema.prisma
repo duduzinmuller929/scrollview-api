@@ -1,0 +1,178 @@
+
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum PaymentMethod {
+  pix
+  boleto
+  credit_card @map("credit-card")
+
+  @@map("payment_method")
+}
+
+enum BillingCycle {
+  free
+  pro
+  premium
+
+  @@map("billing_cycle_enum")
+}
+
+enum PaymentStatus {
+  pending
+  completed
+  failed
+  canceled
+
+  @@map("status")
+}
+
+model User {
+  id        String   @id @default(uuid())
+  email     String   @unique
+  name      String
+  password  String
+  cpfCnpj   String?
+  avatarUrl String?  @map("avatar_url")
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  authAccounts  AuthAccount[]
+  subscriptions Subscription[]
+  payments      Payment[]
+  projects      Project[]
+  videos        Video[]
+
+  @@map("users")
+}
+
+model AuthAccount {
+  id                String    @id @default(uuid())
+  userId            String    @map("user_id")
+  provider          String
+  providerAccountId String    @map("provider_account_id")
+  email             String?
+  passwordHash      String?   @map("password_hash")
+  accessToken       String?   @map("access_token")
+  refreshToken      String?   @map("refresh_token")
+  expiresAt         DateTime? @map("expires_at")
+  createdAt         DateTime  @default(now()) @map("created_at")
+  updatedAt         DateTime  @updatedAt @map("updated_at")
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([provider, providerAccountId])
+  @@map("auth_accounts")
+}
+
+model Plan {
+  id                  String   @id @default(uuid())
+  name                String
+  slug                String   @unique
+  priceCents          Int      @map("price_cents")
+  currency            String
+  billingInterval     String   @map("billing_interval")
+  generationsPerMonth Int      @map("generations_per_month")
+  videoUploadLimit    Int      @map("video_upload_limit")
+  storageLimitMb      Int      @map("storage_limit_mb")
+  maxProjects         Int      @map("max_projects")
+  analyticsEnabled    Boolean  @map("analytics_enabled")
+  schedulingEnabled   Boolean  @map("scheduling_enabled")
+  createdAt           DateTime @default(now()) @map("created_at")
+  updatedAt           DateTime @updatedAt @map("updated_at")
+
+  subscriptions Subscription[]
+
+  @@map("plans")
+}
+
+model Subscription {
+  id                     String    @id @default(uuid())
+  userId                 String    @map("user_id")
+  planId                 String    @map("plan_id")
+  status                 String
+  provider               String
+  providerSubscriptionId String?   @map("provider_subscription_id")
+  currentPeriodStart     DateTime? @map("current_period_start")
+  currentPeriodEnd       DateTime? @map("current_period_end")
+  cancelAtPeriodEnd      Boolean   @default(false) @map("cancel_at_period_end")
+  createdAt              DateTime  @default(now()) @map("created_at")
+  updatedAt              DateTime  @updatedAt @map("updated_at")
+
+  user     User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  plan     Plan      @relation(fields: [planId], references: [id], onDelete: Restrict)
+  payments Payment[]
+
+  @@map("subscriptions")
+}
+
+model Payment {
+  id              String        @id @default(uuid())
+  userId          String        @map("user_id")
+  subscriptionId  String        @map("subscription_id")
+  amount          Decimal       @db.Decimal(12, 2)
+  currency        String
+  paymentMethod   PaymentMethod @map("payment_method")
+  billingCycle    BillingCycle  @map("billing_cycle")
+  status          PaymentStatus
+  transactionDate DateTime      @map("transaction_date")
+  invoiceUrl      String?       @map("invoice_url")
+  assasPaymentId  String?       @map("assas_payment_id")
+  assasCustomerId String?       @map("assas_customer_id")
+  pixQrCode       String?       @map("pix_qr_code")
+  pixCopyPaste    String?       @map("pix_copy_paste")
+  boletoUrl       String?       @map("boleto_url")
+  invoiceNumber   String?       @map("invoice_number")
+  createdAt       DateTime      @default(now()) @map("created_at")
+
+  user         User         @relation(fields: [userId], references: [id], onDelete: Cascade)
+  subscription Subscription @relation(fields: [subscriptionId], references: [id], onDelete: Cascade)
+
+  @@map("payments")
+}
+
+model Project {
+  id        String   @id @default(uuid())
+  userId    String   @map("user_id")
+  niche     String
+  platform  String
+  createdAt DateTime @default(now()) @map("created_at")
+
+  user     User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  contents Content[]
+
+  @@map("projects")
+}
+
+model Content {
+  id        String   @id @default(uuid())
+  projectId String   @map("project_id")
+  type      String
+  content   String   @db.Text
+  createdAt DateTime @default(now()) @map("created_at")
+
+  project Project @relation(fields: [projectId], references: [id], onDelete: Cascade)
+
+  @@map("contents")
+}
+
+model Video {
+  id              String   @id @default(uuid())
+  userId          String   @map("user_id")
+  url             String
+  processed       Boolean  @default(false)
+  fileName        String   @map("file_name")
+  fileSizeMb      Int      @map("file_size_mb")
+  durationSeconds Int?     @map("duration_seconds")
+  createdAt       DateTime @default(now()) @map("created_at")
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@map("videos")
+}
