@@ -49,7 +49,7 @@ export const AnyNull = runtime.AnyNull;
 
 export const ModelName = {
   User: "User",
-  AuthAccount: "AuthAccount",
+  RefreshToken: "RefreshToken",
   Plan: "Plan",
   Subscription: "Subscription",
   Payment: "Payment",
@@ -79,7 +79,9 @@ export const UserScalarFieldEnum = {
   email: "email",
   name: "name",
   password: "password",
+  provider: "provider",
   cpfCnpj: "cpfCnpj",
+  verified: "verified",
   avatarUrl: "avatarUrl",
   createdAt: "createdAt",
   updatedAt: "updatedAt",
@@ -87,22 +89,17 @@ export const UserScalarFieldEnum = {
 
 export type UserScalarFieldEnum = (typeof UserScalarFieldEnum)[keyof typeof UserScalarFieldEnum];
 
-export const AuthAccountScalarFieldEnum = {
+export const RefreshTokenScalarFieldEnum = {
   id: "id",
   userId: "userId",
-  provider: "provider",
-  providerAccountId: "providerAccountId",
-  email: "email",
-  passwordHash: "passwordHash",
-  accessToken: "accessToken",
-  refreshToken: "refreshToken",
+  tokenHash: "tokenHash",
   expiresAt: "expiresAt",
+  revoked: "revoked",
   createdAt: "createdAt",
-  updatedAt: "updatedAt",
 } as const;
 
-export type AuthAccountScalarFieldEnum =
-  (typeof AuthAccountScalarFieldEnum)[keyof typeof AuthAccountScalarFieldEnum];
+export type RefreshTokenScalarFieldEnum =
+  (typeof RefreshTokenScalarFieldEnum)[keyof typeof RefreshTokenScalarFieldEnum];
 
 export const PlanScalarFieldEnum = {
   id: "id",

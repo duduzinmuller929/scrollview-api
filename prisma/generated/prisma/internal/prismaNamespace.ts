@@ -376,7 +376,7 @@ type FieldRefInputType<Model, FieldType> = Model extends never ? never : FieldRe
 
 export const ModelName = {
   User: "User",
-  AuthAccount: "AuthAccount",
+  RefreshToken: "RefreshToken",
   Plan: "Plan",
   Subscription: "Subscription",
   Payment: "Payment",
@@ -404,7 +404,7 @@ export type TypeMap<
   meta: {
     modelProps:
       | "user"
-      | "authAccount"
+      | "refreshToken"
       | "plan"
       | "subscription"
       | "payment"
@@ -488,77 +488,79 @@ export type TypeMap<
         };
       };
     };
-    AuthAccount: {
-      payload: Prisma.$AuthAccountPayload<ExtArgs>;
-      fields: Prisma.AuthAccountFieldRefs;
+    RefreshToken: {
+      payload: Prisma.$RefreshTokenPayload<ExtArgs>;
+      fields: Prisma.RefreshTokenFieldRefs;
       operations: {
         findUnique: {
-          args: Prisma.AuthAccountFindUniqueArgs<ExtArgs>;
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$AuthAccountPayload> | null;
+          args: Prisma.RefreshTokenFindUniqueArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$RefreshTokenPayload> | null;
         };
         findUniqueOrThrow: {
-          args: Prisma.AuthAccountFindUniqueOrThrowArgs<ExtArgs>;
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$AuthAccountPayload>;
+          args: Prisma.RefreshTokenFindUniqueOrThrowArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$RefreshTokenPayload>;
         };
         findFirst: {
-          args: Prisma.AuthAccountFindFirstArgs<ExtArgs>;
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$AuthAccountPayload> | null;
+          args: Prisma.RefreshTokenFindFirstArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$RefreshTokenPayload> | null;
         };
         findFirstOrThrow: {
-          args: Prisma.AuthAccountFindFirstOrThrowArgs<ExtArgs>;
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$AuthAccountPayload>;
+          args: Prisma.RefreshTokenFindFirstOrThrowArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$RefreshTokenPayload>;
         };
         findMany: {
-          args: Prisma.AuthAccountFindManyArgs<ExtArgs>;
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$AuthAccountPayload>[];
+          args: Prisma.RefreshTokenFindManyArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$RefreshTokenPayload>[];
         };
         create: {
-          args: Prisma.AuthAccountCreateArgs<ExtArgs>;
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$AuthAccountPayload>;
+          args: Prisma.RefreshTokenCreateArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$RefreshTokenPayload>;
         };
         createMany: {
-          args: Prisma.AuthAccountCreateManyArgs<ExtArgs>;
+          args: Prisma.RefreshTokenCreateManyArgs<ExtArgs>;
           result: BatchPayload;
         };
         createManyAndReturn: {
-          args: Prisma.AuthAccountCreateManyAndReturnArgs<ExtArgs>;
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$AuthAccountPayload>[];
+          args: Prisma.RefreshTokenCreateManyAndReturnArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$RefreshTokenPayload>[];
         };
         delete: {
-          args: Prisma.AuthAccountDeleteArgs<ExtArgs>;
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$AuthAccountPayload>;
+          args: Prisma.RefreshTokenDeleteArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$RefreshTokenPayload>;
         };
         update: {
-          args: Prisma.AuthAccountUpdateArgs<ExtArgs>;
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$AuthAccountPayload>;
+          args: Prisma.RefreshTokenUpdateArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$RefreshTokenPayload>;
         };
         deleteMany: {
-          args: Prisma.AuthAccountDeleteManyArgs<ExtArgs>;
+          args: Prisma.RefreshTokenDeleteManyArgs<ExtArgs>;
           result: BatchPayload;
         };
         updateMany: {
-          args: Prisma.AuthAccountUpdateManyArgs<ExtArgs>;
+          args: Prisma.RefreshTokenUpdateManyArgs<ExtArgs>;
           result: BatchPayload;
         };
         updateManyAndReturn: {
-          args: Prisma.AuthAccountUpdateManyAndReturnArgs<ExtArgs>;
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$AuthAccountPayload>[];
+          args: Prisma.RefreshTokenUpdateManyAndReturnArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$RefreshTokenPayload>[];
         };
         upsert: {
-          args: Prisma.AuthAccountUpsertArgs<ExtArgs>;
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$AuthAccountPayload>;
+          args: Prisma.RefreshTokenUpsertArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$RefreshTokenPayload>;
         };
         aggregate: {
-          args: Prisma.AuthAccountAggregateArgs<ExtArgs>;
-          result: runtime.Types.Utils.Optional<Prisma.AggregateAuthAccount>;
+          args: Prisma.RefreshTokenAggregateArgs<ExtArgs>;
+          result: runtime.Types.Utils.Optional<Prisma.AggregateRefreshToken>;
         };
         groupBy: {
-          args: Prisma.AuthAccountGroupByArgs<ExtArgs>;
-          result: runtime.Types.Utils.Optional<Prisma.AuthAccountGroupByOutputType>[];
+          args: Prisma.RefreshTokenGroupByArgs<ExtArgs>;
+          result: runtime.Types.Utils.Optional<Prisma.RefreshTokenGroupByOutputType>[];
         };
         count: {
-          args: Prisma.AuthAccountCountArgs<ExtArgs>;
-          result: runtime.Types.Utils.Optional<Prisma.AuthAccountCountAggregateOutputType> | number;
+          args: Prisma.RefreshTokenCountArgs<ExtArgs>;
+          result:
+            | runtime.Types.Utils.Optional<Prisma.RefreshTokenCountAggregateOutputType>
+            | number;
         };
       };
     };
@@ -1052,7 +1054,9 @@ export const UserScalarFieldEnum = {
   email: "email",
   name: "name",
   password: "password",
+  provider: "provider",
   cpfCnpj: "cpfCnpj",
+  verified: "verified",
   avatarUrl: "avatarUrl",
   createdAt: "createdAt",
   updatedAt: "updatedAt",
@@ -1060,22 +1064,17 @@ export const UserScalarFieldEnum = {
 
 export type UserScalarFieldEnum = (typeof UserScalarFieldEnum)[keyof typeof UserScalarFieldEnum];
 
-export const AuthAccountScalarFieldEnum = {
+export const RefreshTokenScalarFieldEnum = {
   id: "id",
   userId: "userId",
-  provider: "provider",
-  providerAccountId: "providerAccountId",
-  email: "email",
-  passwordHash: "passwordHash",
-  accessToken: "accessToken",
-  refreshToken: "refreshToken",
+  tokenHash: "tokenHash",
   expiresAt: "expiresAt",
+  revoked: "revoked",
   createdAt: "createdAt",
-  updatedAt: "updatedAt",
 } as const;
 
-export type AuthAccountScalarFieldEnum =
-  (typeof AuthAccountScalarFieldEnum)[keyof typeof AuthAccountScalarFieldEnum];
+export type RefreshTokenScalarFieldEnum =
+  (typeof RefreshTokenScalarFieldEnum)[keyof typeof RefreshTokenScalarFieldEnum];
 
 export const PlanScalarFieldEnum = {
   id: "id",
@@ -1207,6 +1206,24 @@ export type StringFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 
 export type ListStringFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, "String[]">;
 
 /**
+ * Reference to a field of type 'Provider'
+ */
+export type EnumProviderFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, "Provider">;
+
+/**
+ * Reference to a field of type 'Provider[]'
+ */
+export type ListEnumProviderFieldRefInput<$PrismaModel> = FieldRefInputType<
+  $PrismaModel,
+  "Provider[]"
+>;
+
+/**
+ * Reference to a field of type 'Boolean'
+ */
+export type BooleanFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, "Boolean">;
+
+/**
  * Reference to a field of type 'DateTime'
  */
 export type DateTimeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, "DateTime">;
@@ -1225,11 +1242,6 @@ export type IntFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, "In
  * Reference to a field of type 'Int[]'
  */
 export type ListIntFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, "Int[]">;
-
-/**
- * Reference to a field of type 'Boolean'
- */
-export type BooleanFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, "Boolean">;
 
 /**
  * Reference to a field of type 'Decimal'
@@ -1403,7 +1415,7 @@ export type PrismaClientOptions = (
 };
 export type GlobalOmitConfig = {
   user?: Prisma.UserOmit;
-  authAccount?: Prisma.AuthAccountOmit;
+  refreshToken?: Prisma.RefreshTokenOmit;
   plan?: Prisma.PlanOmit;
   subscription?: Prisma.SubscriptionOmit;
   payment?: Prisma.PaymentOmit;

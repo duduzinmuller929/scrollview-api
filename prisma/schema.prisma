@@ -1,4 +1,3 @@
-
 generator client {
   provider = "prisma-client"
   output   = "../src/generated/prisma"
@@ -24,6 +23,15 @@ enum BillingCycle {
   @@map("billing_cycle_enum")
 }
 
+enum Provider {
+  local
+  google
+  tiktok
+  instagram
+
+  @@map("provider")
+}
+
 enum PaymentStatus {
   pending
   completed
@@ -38,12 +46,14 @@ model User {
   email     String   @unique
   name      String
   password  String
+  provider  Provider @default(local)
   cpfCnpj   String?
+  verified  Boolean  @default(false)
   avatarUrl String?  @map("avatar_url")
   createdAt DateTime @default(now()) @map("created_at")
   updatedAt DateTime @updatedAt @map("updated_at")
 
-  authAccounts  AuthAccount[]
+  refreshToken  RefreshToken?
   subscriptions Subscription[]
   payments      Payment[]
   projects      Project[]
@@ -52,23 +62,17 @@ model User {
   @@map("users")
 }
 
-model AuthAccount {
-  id                String    @id @default(uuid())
-  userId            String    @map("user_id")
-  provider          String
-  providerAccountId String    @map("provider_account_id")
-  email             String?
-  passwordHash      String?   @map("password_hash")
-  accessToken       String?   @map("access_token")
-  refreshToken      String?   @map("refresh_token")
-  expiresAt         DateTime? @map("expires_at")
-  createdAt         DateTime  @default(now()) @map("created_at")
-  updatedAt         DateTime  @updatedAt @map("updated_at")
+model RefreshToken {
+  id        String   @id @default(uuid())
+  userId    String   @unique @map("user_id")
+  tokenHash String   @map("token_hash")
+  expiresAt DateTime @map("expires_at")
+  revoked   Boolean  @default(false)
+  createdAt DateTime @default(now()) @map("created_at")
 
   user User @relation(fields: [userId], references: [id], onDelete: Cascade)
 
-  @@unique([provider, providerAccountId])
-  @@map("auth_accounts")
+  @@map("refresh_tokens")
 }
 
 model Plan {
