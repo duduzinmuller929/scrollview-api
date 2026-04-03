@@ -28,7 +28,9 @@ export type UserMinAggregateOutputType = {
   email: string | null;
   name: string | null;
   password: string | null;
+  provider: $Enums.Provider | null;
   cpfCnpj: string | null;
+  verified: boolean | null;
   avatarUrl: string | null;
   createdAt: Date | null;
   updatedAt: Date | null;
@@ -39,7 +41,9 @@ export type UserMaxAggregateOutputType = {
   email: string | null;
   name: string | null;
   password: string | null;
+  provider: $Enums.Provider | null;
   cpfCnpj: string | null;
+  verified: boolean | null;
   avatarUrl: string | null;
   createdAt: Date | null;
   updatedAt: Date | null;
@@ -50,7 +54,9 @@ export type UserCountAggregateOutputType = {
   email: number;
   name: number;
   password: number;
+  provider: number;
   cpfCnpj: number;
+  verified: number;
   avatarUrl: number;
   createdAt: number;
   updatedAt: number;
@@ -62,7 +68,9 @@ export type UserMinAggregateInputType = {
   email?: true;
   name?: true;
   password?: true;
+  provider?: true;
   cpfCnpj?: true;
+  verified?: true;
   avatarUrl?: true;
   createdAt?: true;
   updatedAt?: true;
@@ -73,7 +81,9 @@ export type UserMaxAggregateInputType = {
   email?: true;
   name?: true;
   password?: true;
+  provider?: true;
   cpfCnpj?: true;
+  verified?: true;
   avatarUrl?: true;
   createdAt?: true;
   updatedAt?: true;
@@ -84,7 +94,9 @@ export type UserCountAggregateInputType = {
   email?: true;
   name?: true;
   password?: true;
+  provider?: true;
   cpfCnpj?: true;
+  verified?: true;
   avatarUrl?: true;
   createdAt?: true;
   updatedAt?: true;
@@ -169,7 +181,9 @@ export type UserGroupByOutputType = {
   email: string;
   name: string;
   password: string;
+  provider: $Enums.Provider;
   cpfCnpj: string | null;
+  verified: boolean;
   avatarUrl: string | null;
   createdAt: Date;
   updatedAt: Date;
@@ -198,11 +212,16 @@ export type UserWhereInput = {
   email?: Prisma.StringFilter<"User"> | string;
   name?: Prisma.StringFilter<"User"> | string;
   password?: Prisma.StringFilter<"User"> | string;
+  provider?: Prisma.EnumProviderFilter<"User"> | $Enums.Provider;
   cpfCnpj?: Prisma.StringNullableFilter<"User"> | string | null;
+  verified?: Prisma.BoolFilter<"User"> | boolean;
   avatarUrl?: Prisma.StringNullableFilter<"User"> | string | null;
   createdAt?: Prisma.DateTimeFilter<"User"> | Date | string;
   updatedAt?: Prisma.DateTimeFilter<"User"> | Date | string;
-  authAccounts?: Prisma.AuthAccountListRelationFilter;
+  refreshToken?: Prisma.XOR<
+    Prisma.RefreshTokenNullableScalarRelationFilter,
+    Prisma.RefreshTokenWhereInput
+  > | null;
   subscriptions?: Prisma.SubscriptionListRelationFilter;
   payments?: Prisma.PaymentListRelationFilter;
   projects?: Prisma.ProjectListRelationFilter;
@@ -214,11 +233,13 @@ export type UserOrderByWithRelationInput = {
   email?: Prisma.SortOrder;
   name?: Prisma.SortOrder;
   password?: Prisma.SortOrder;
+  provider?: Prisma.SortOrder;
   cpfCnpj?: Prisma.SortOrderInput | Prisma.SortOrder;
+  verified?: Prisma.SortOrder;
   avatarUrl?: Prisma.SortOrderInput | Prisma.SortOrder;
   createdAt?: Prisma.SortOrder;
   updatedAt?: Prisma.SortOrder;
-  authAccounts?: Prisma.AuthAccountOrderByRelationAggregateInput;
+  refreshToken?: Prisma.RefreshTokenOrderByWithRelationInput;
   subscriptions?: Prisma.SubscriptionOrderByRelationAggregateInput;
   payments?: Prisma.PaymentOrderByRelationAggregateInput;
   projects?: Prisma.ProjectOrderByRelationAggregateInput;
@@ -234,11 +255,16 @@ export type UserWhereUniqueInput = Prisma.AtLeast<
     NOT?: Prisma.UserWhereInput | Prisma.UserWhereInput[];
     name?: Prisma.StringFilter<"User"> | string;
     password?: Prisma.StringFilter<"User"> | string;
+    provider?: Prisma.EnumProviderFilter<"User"> | $Enums.Provider;
     cpfCnpj?: Prisma.StringNullableFilter<"User"> | string | null;
+    verified?: Prisma.BoolFilter<"User"> | boolean;
     avatarUrl?: Prisma.StringNullableFilter<"User"> | string | null;
     createdAt?: Prisma.DateTimeFilter<"User"> | Date | string;
     updatedAt?: Prisma.DateTimeFilter<"User"> | Date | string;
-    authAccounts?: Prisma.AuthAccountListRelationFilter;
+    refreshToken?: Prisma.XOR<
+      Prisma.RefreshTokenNullableScalarRelationFilter,
+      Prisma.RefreshTokenWhereInput
+    > | null;
     subscriptions?: Prisma.SubscriptionListRelationFilter;
     payments?: Prisma.PaymentListRelationFilter;
     projects?: Prisma.ProjectListRelationFilter;
@@ -252,7 +278,9 @@ export type UserOrderByWithAggregationInput = {
   email?: Prisma.SortOrder;
   name?: Prisma.SortOrder;
   password?: Prisma.SortOrder;
+  provider?: Prisma.SortOrder;
   cpfCnpj?: Prisma.SortOrderInput | Prisma.SortOrder;
+  verified?: Prisma.SortOrder;
   avatarUrl?: Prisma.SortOrderInput | Prisma.SortOrder;
   createdAt?: Prisma.SortOrder;
   updatedAt?: Prisma.SortOrder;
@@ -269,7 +297,9 @@ export type UserScalarWhereWithAggregatesInput = {
   email?: Prisma.StringWithAggregatesFilter<"User"> | string;
   name?: Prisma.StringWithAggregatesFilter<"User"> | string;
   password?: Prisma.StringWithAggregatesFilter<"User"> | string;
+  provider?: Prisma.EnumProviderWithAggregatesFilter<"User"> | $Enums.Provider;
   cpfCnpj?: Prisma.StringNullableWithAggregatesFilter<"User"> | string | null;
+  verified?: Prisma.BoolWithAggregatesFilter<"User"> | boolean;
   avatarUrl?: Prisma.StringNullableWithAggregatesFilter<"User"> | string | null;
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"User"> | Date | string;
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"User"> | Date | string;
@@ -280,11 +310,13 @@ export type UserCreateInput = {
   email: string;
   name: string;
   password: string;
+  provider?: $Enums.Provider;
   cpfCnpj?: string | null;
+  verified?: boolean;
   avatarUrl?: string | null;
   createdAt?: Date | string;
   updatedAt?: Date | string;
-  authAccounts?: Prisma.AuthAccountCreateNestedManyWithoutUserInput;
+  refreshToken?: Prisma.RefreshTokenCreateNestedOneWithoutUserInput;
   subscriptions?: Prisma.SubscriptionCreateNestedManyWithoutUserInput;
   payments?: Prisma.PaymentCreateNestedManyWithoutUserInput;
   projects?: Prisma.ProjectCreateNestedManyWithoutUserInput;
@@ -296,11 +328,13 @@ export type UserUncheckedCreateInput = {
   email: string;
   name: string;
   password: string;
+  provider?: $Enums.Provider;
   cpfCnpj?: string | null;
+  verified?: boolean;
   avatarUrl?: string | null;
   createdAt?: Date | string;
   updatedAt?: Date | string;
-  authAccounts?: Prisma.AuthAccountUncheckedCreateNestedManyWithoutUserInput;
+  refreshToken?: Prisma.RefreshTokenUncheckedCreateNestedOneWithoutUserInput;
   subscriptions?: Prisma.SubscriptionUncheckedCreateNestedManyWithoutUserInput;
   payments?: Prisma.PaymentUncheckedCreateNestedManyWithoutUserInput;
   projects?: Prisma.ProjectUncheckedCreateNestedManyWithoutUserInput;
@@ -312,11 +346,13 @@ export type UserUpdateInput = {
   email?: Prisma.StringFieldUpdateOperationsInput | string;
   name?: Prisma.StringFieldUpdateOperationsInput | string;
   password?: Prisma.StringFieldUpdateOperationsInput | string;
+  provider?: Prisma.EnumProviderFieldUpdateOperationsInput | $Enums.Provider;
   cpfCnpj?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  verified?: Prisma.BoolFieldUpdateOperationsInput | boolean;
   avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
-  authAccounts?: Prisma.AuthAccountUpdateManyWithoutUserNestedInput;
+  refreshToken?: Prisma.RefreshTokenUpdateOneWithoutUserNestedInput;
   subscriptions?: Prisma.SubscriptionUpdateManyWithoutUserNestedInput;
   payments?: Prisma.PaymentUpdateManyWithoutUserNestedInput;
   projects?: Prisma.ProjectUpdateManyWithoutUserNestedInput;
@@ -328,11 +364,13 @@ export type UserUncheckedUpdateInput = {
   email?: Prisma.StringFieldUpdateOperationsInput | string;
   name?: Prisma.StringFieldUpdateOperationsInput | string;
   password?: Prisma.StringFieldUpdateOperationsInput | string;
+  provider?: Prisma.EnumProviderFieldUpdateOperationsInput | $Enums.Provider;
   cpfCnpj?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  verified?: Prisma.BoolFieldUpdateOperationsInput | boolean;
   avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
-  authAccounts?: Prisma.AuthAccountUncheckedUpdateManyWithoutUserNestedInput;
+  refreshToken?: Prisma.RefreshTokenUncheckedUpdateOneWithoutUserNestedInput;
   subscriptions?: Prisma.SubscriptionUncheckedUpdateManyWithoutUserNestedInput;
   payments?: Prisma.PaymentUncheckedUpdateManyWithoutUserNestedInput;
   projects?: Prisma.ProjectUncheckedUpdateManyWithoutUserNestedInput;
@@ -344,7 +382,9 @@ export type UserCreateManyInput = {
   email: string;
   name: string;
   password: string;
+  provider?: $Enums.Provider;
   cpfCnpj?: string | null;
+  verified?: boolean;
   avatarUrl?: string | null;
   createdAt?: Date | string;
   updatedAt?: Date | string;
@@ -355,7 +395,9 @@ export type UserUpdateManyMutationInput = {
   email?: Prisma.StringFieldUpdateOperationsInput | string;
   name?: Prisma.StringFieldUpdateOperationsInput | string;
   password?: Prisma.StringFieldUpdateOperationsInput | string;
+  provider?: Prisma.EnumProviderFieldUpdateOperationsInput | $Enums.Provider;
   cpfCnpj?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  verified?: Prisma.BoolFieldUpdateOperationsInput | boolean;
   avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
@@ -366,7 +408,9 @@ export type UserUncheckedUpdateManyInput = {
   email?: Prisma.StringFieldUpdateOperationsInput | string;
   name?: Prisma.StringFieldUpdateOperationsInput | string;
   password?: Prisma.StringFieldUpdateOperationsInput | string;
+  provider?: Prisma.EnumProviderFieldUpdateOperationsInput | $Enums.Provider;
   cpfCnpj?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  verified?: Prisma.BoolFieldUpdateOperationsInput | boolean;
   avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
@@ -377,7 +421,9 @@ export type UserCountOrderByAggregateInput = {
   email?: Prisma.SortOrder;
   name?: Prisma.SortOrder;
   password?: Prisma.SortOrder;
+  provider?: Prisma.SortOrder;
   cpfCnpj?: Prisma.SortOrder;
+  verified?: Prisma.SortOrder;
   avatarUrl?: Prisma.SortOrder;
   createdAt?: Prisma.SortOrder;
   updatedAt?: Prisma.SortOrder;
@@ -388,7 +434,9 @@ export type UserMaxOrderByAggregateInput = {
   email?: Prisma.SortOrder;
   name?: Prisma.SortOrder;
   password?: Prisma.SortOrder;
+  provider?: Prisma.SortOrder;
   cpfCnpj?: Prisma.SortOrder;
+  verified?: Prisma.SortOrder;
   avatarUrl?: Prisma.SortOrder;
   createdAt?: Prisma.SortOrder;
   updatedAt?: Prisma.SortOrder;
@@ -399,7 +447,9 @@ export type UserMinOrderByAggregateInput = {
   email?: Prisma.SortOrder;
   name?: Prisma.SortOrder;
   password?: Prisma.SortOrder;
+  provider?: Prisma.SortOrder;
   cpfCnpj?: Prisma.SortOrder;
+  verified?: Prisma.SortOrder;
   avatarUrl?: Prisma.SortOrder;
   createdAt?: Prisma.SortOrder;
   updatedAt?: Prisma.SortOrder;
@@ -414,37 +464,45 @@ export type StringFieldUpdateOperationsInput = {
   set?: string;
 };
 
+export type EnumProviderFieldUpdateOperationsInput = {
+  set?: $Enums.Provider;
+};
+
 export type NullableStringFieldUpdateOperationsInput = {
   set?: string | null;
+};
+
+export type BoolFieldUpdateOperationsInput = {
+  set?: boolean;
 };
 
 export type DateTimeFieldUpdateOperationsInput = {
   set?: Date | string;
 };
 
-export type UserCreateNestedOneWithoutAuthAccountsInput = {
+export type UserCreateNestedOneWithoutRefreshTokenInput = {
   create?: Prisma.XOR<
-    Prisma.UserCreateWithoutAuthAccountsInput,
-    Prisma.UserUncheckedCreateWithoutAuthAccountsInput
+    Prisma.UserCreateWithoutRefreshTokenInput,
+    Prisma.UserUncheckedCreateWithoutRefreshTokenInput
   >;
-  connectOrCreate?: Prisma.UserCreateOrConnectWithoutAuthAccountsInput;
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutRefreshTokenInput;
   connect?: Prisma.UserWhereUniqueInput;
 };
 
-export type UserUpdateOneRequiredWithoutAuthAccountsNestedInput = {
+export type UserUpdateOneRequiredWithoutRefreshTokenNestedInput = {
   create?: Prisma.XOR<
-    Prisma.UserCreateWithoutAuthAccountsInput,
-    Prisma.UserUncheckedCreateWithoutAuthAccountsInput
+    Prisma.UserCreateWithoutRefreshTokenInput,
+    Prisma.UserUncheckedCreateWithoutRefreshTokenInput
   >;
-  connectOrCreate?: Prisma.UserCreateOrConnectWithoutAuthAccountsInput;
-  upsert?: Prisma.UserUpsertWithoutAuthAccountsInput;
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutRefreshTokenInput;
+  upsert?: Prisma.UserUpsertWithoutRefreshTokenInput;
   connect?: Prisma.UserWhereUniqueInput;
   update?: Prisma.XOR<
     Prisma.XOR<
-      Prisma.UserUpdateToOneWithWhereWithoutAuthAccountsInput,
-      Prisma.UserUpdateWithoutAuthAccountsInput
+      Prisma.UserUpdateToOneWithWhereWithoutRefreshTokenInput,
+      Prisma.UserUpdateWithoutRefreshTokenInput
     >,
-    Prisma.UserUncheckedUpdateWithoutAuthAccountsInput
+    Prisma.UserUncheckedUpdateWithoutRefreshTokenInput
   >;
 };
 
@@ -552,12 +610,14 @@ export type UserUpdateOneRequiredWithoutVideosNestedInput = {
   >;
 };
 
-export type UserCreateWithoutAuthAccountsInput = {
+export type UserCreateWithoutRefreshTokenInput = {
   id?: string;
   email: string;
   name: string;
   password: string;
+  provider?: $Enums.Provider;
   cpfCnpj?: string | null;
+  verified?: boolean;
   avatarUrl?: string | null;
   createdAt?: Date | string;
   updatedAt?: Date | string;
@@ -567,12 +627,14 @@ export type UserCreateWithoutAuthAccountsInput = {
   videos?: Prisma.VideoCreateNestedManyWithoutUserInput;
 };
 
-export type UserUncheckedCreateWithoutAuthAccountsInput = {
+export type UserUncheckedCreateWithoutRefreshTokenInput = {
   id?: string;
   email: string;
   name: string;
   password: string;
+  provider?: $Enums.Provider;
   cpfCnpj?: string | null;
+  verified?: boolean;
   avatarUrl?: string | null;
   createdAt?: Date | string;
   updatedAt?: Date | string;
@@ -582,40 +644,42 @@ export type UserUncheckedCreateWithoutAuthAccountsInput = {
   videos?: Prisma.VideoUncheckedCreateNestedManyWithoutUserInput;
 };
 
-export type UserCreateOrConnectWithoutAuthAccountsInput = {
+export type UserCreateOrConnectWithoutRefreshTokenInput = {
   where: Prisma.UserWhereUniqueInput;
   create: Prisma.XOR<
-    Prisma.UserCreateWithoutAuthAccountsInput,
-    Prisma.UserUncheckedCreateWithoutAuthAccountsInput
+    Prisma.UserCreateWithoutRefreshTokenInput,
+    Prisma.UserUncheckedCreateWithoutRefreshTokenInput
   >;
 };
 
-export type UserUpsertWithoutAuthAccountsInput = {
+export type UserUpsertWithoutRefreshTokenInput = {
   update: Prisma.XOR<
-    Prisma.UserUpdateWithoutAuthAccountsInput,
-    Prisma.UserUncheckedUpdateWithoutAuthAccountsInput
+    Prisma.UserUpdateWithoutRefreshTokenInput,
+    Prisma.UserUncheckedUpdateWithoutRefreshTokenInput
   >;
   create: Prisma.XOR<
-    Prisma.UserCreateWithoutAuthAccountsInput,
-    Prisma.UserUncheckedCreateWithoutAuthAccountsInput
+    Prisma.UserCreateWithoutRefreshTokenInput,
+    Prisma.UserUncheckedCreateWithoutRefreshTokenInput
   >;
   where?: Prisma.UserWhereInput;
 };
 
-export type UserUpdateToOneWithWhereWithoutAuthAccountsInput = {
+export type UserUpdateToOneWithWhereWithoutRefreshTokenInput = {
   where?: Prisma.UserWhereInput;
   data: Prisma.XOR<
-    Prisma.UserUpdateWithoutAuthAccountsInput,
-    Prisma.UserUncheckedUpdateWithoutAuthAccountsInput
+    Prisma.UserUpdateWithoutRefreshTokenInput,
+    Prisma.UserUncheckedUpdateWithoutRefreshTokenInput
   >;
 };
 
-export type UserUpdateWithoutAuthAccountsInput = {
+export type UserUpdateWithoutRefreshTokenInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string;
   email?: Prisma.StringFieldUpdateOperationsInput | string;
   name?: Prisma.StringFieldUpdateOperationsInput | string;
   password?: Prisma.StringFieldUpdateOperationsInput | string;
+  provider?: Prisma.EnumProviderFieldUpdateOperationsInput | $Enums.Provider;
   cpfCnpj?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  verified?: Prisma.BoolFieldUpdateOperationsInput | boolean;
   avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
@@ -625,12 +689,14 @@ export type UserUpdateWithoutAuthAccountsInput = {
   videos?: Prisma.VideoUpdateManyWithoutUserNestedInput;
 };
 
-export type UserUncheckedUpdateWithoutAuthAccountsInput = {
+export type UserUncheckedUpdateWithoutRefreshTokenInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string;
   email?: Prisma.StringFieldUpdateOperationsInput | string;
   name?: Prisma.StringFieldUpdateOperationsInput | string;
   password?: Prisma.StringFieldUpdateOperationsInput | string;
+  provider?: Prisma.EnumProviderFieldUpdateOperationsInput | $Enums.Provider;
   cpfCnpj?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  verified?: Prisma.BoolFieldUpdateOperationsInput | boolean;
   avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
@@ -645,11 +711,13 @@ export type UserCreateWithoutSubscriptionsInput = {
   email: string;
   name: string;
   password: string;
+  provider?: $Enums.Provider;
   cpfCnpj?: string | null;
+  verified?: boolean;
   avatarUrl?: string | null;
   createdAt?: Date | string;
   updatedAt?: Date | string;
-  authAccounts?: Prisma.AuthAccountCreateNestedManyWithoutUserInput;
+  refreshToken?: Prisma.RefreshTokenCreateNestedOneWithoutUserInput;
   payments?: Prisma.PaymentCreateNestedManyWithoutUserInput;
   projects?: Prisma.ProjectCreateNestedManyWithoutUserInput;
   videos?: Prisma.VideoCreateNestedManyWithoutUserInput;
@@ -660,11 +728,13 @@ export type UserUncheckedCreateWithoutSubscriptionsInput = {
   email: string;
   name: string;
   password: string;
+  provider?: $Enums.Provider;
   cpfCnpj?: string | null;
+  verified?: boolean;
   avatarUrl?: string | null;
   createdAt?: Date | string;
   updatedAt?: Date | string;
-  authAccounts?: Prisma.AuthAccountUncheckedCreateNestedManyWithoutUserInput;
+  refreshToken?: Prisma.RefreshTokenUncheckedCreateNestedOneWithoutUserInput;
   payments?: Prisma.PaymentUncheckedCreateNestedManyWithoutUserInput;
   projects?: Prisma.ProjectUncheckedCreateNestedManyWithoutUserInput;
   videos?: Prisma.VideoUncheckedCreateNestedManyWithoutUserInput;
@@ -703,11 +773,13 @@ export type UserUpdateWithoutSubscriptionsInput = {
   email?: Prisma.StringFieldUpdateOperationsInput | string;
   name?: Prisma.StringFieldUpdateOperationsInput | string;
   password?: Prisma.StringFieldUpdateOperationsInput | string;
+  provider?: Prisma.EnumProviderFieldUpdateOperationsInput | $Enums.Provider;
   cpfCnpj?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  verified?: Prisma.BoolFieldUpdateOperationsInput | boolean;
   avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
-  authAccounts?: Prisma.AuthAccountUpdateManyWithoutUserNestedInput;
+  refreshToken?: Prisma.RefreshTokenUpdateOneWithoutUserNestedInput;
   payments?: Prisma.PaymentUpdateManyWithoutUserNestedInput;
   projects?: Prisma.ProjectUpdateManyWithoutUserNestedInput;
   videos?: Prisma.VideoUpdateManyWithoutUserNestedInput;
@@ -718,11 +790,13 @@ export type UserUncheckedUpdateWithoutSubscriptionsInput = {
   email?: Prisma.StringFieldUpdateOperationsInput | string;
   name?: Prisma.StringFieldUpdateOperationsInput | string;
   password?: Prisma.StringFieldUpdateOperationsInput | string;
+  provider?: Prisma.EnumProviderFieldUpdateOperationsInput | $Enums.Provider;
   cpfCnpj?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  verified?: Prisma.BoolFieldUpdateOperationsInput | boolean;
   avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
-  authAccounts?: Prisma.AuthAccountUncheckedUpdateManyWithoutUserNestedInput;
+  refreshToken?: Prisma.RefreshTokenUncheckedUpdateOneWithoutUserNestedInput;
   payments?: Prisma.PaymentUncheckedUpdateManyWithoutUserNestedInput;
   projects?: Prisma.ProjectUncheckedUpdateManyWithoutUserNestedInput;
   videos?: Prisma.VideoUncheckedUpdateManyWithoutUserNestedInput;
@@ -733,11 +807,13 @@ export type UserCreateWithoutPaymentsInput = {
   email: string;
   name: string;
   password: string;
+  provider?: $Enums.Provider;
   cpfCnpj?: string | null;
+  verified?: boolean;
   avatarUrl?: string | null;
   createdAt?: Date | string;
   updatedAt?: Date | string;
-  authAccounts?: Prisma.AuthAccountCreateNestedManyWithoutUserInput;
+  refreshToken?: Prisma.RefreshTokenCreateNestedOneWithoutUserInput;
   subscriptions?: Prisma.SubscriptionCreateNestedManyWithoutUserInput;
   projects?: Prisma.ProjectCreateNestedManyWithoutUserInput;
   videos?: Prisma.VideoCreateNestedManyWithoutUserInput;
@@ -748,11 +824,13 @@ export type UserUncheckedCreateWithoutPaymentsInput = {
   email: string;
   name: string;
   password: string;
+  provider?: $Enums.Provider;
   cpfCnpj?: string | null;
+  verified?: boolean;
   avatarUrl?: string | null;
   createdAt?: Date | string;
   updatedAt?: Date | string;
-  authAccounts?: Prisma.AuthAccountUncheckedCreateNestedManyWithoutUserInput;
+  refreshToken?: Prisma.RefreshTokenUncheckedCreateNestedOneWithoutUserInput;
   subscriptions?: Prisma.SubscriptionUncheckedCreateNestedManyWithoutUserInput;
   projects?: Prisma.ProjectUncheckedCreateNestedManyWithoutUserInput;
   videos?: Prisma.VideoUncheckedCreateNestedManyWithoutUserInput;
@@ -791,11 +869,13 @@ export type UserUpdateWithoutPaymentsInput = {
   email?: Prisma.StringFieldUpdateOperationsInput | string;
   name?: Prisma.StringFieldUpdateOperationsInput | string;
   password?: Prisma.StringFieldUpdateOperationsInput | string;
+  provider?: Prisma.EnumProviderFieldUpdateOperationsInput | $Enums.Provider;
   cpfCnpj?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  verified?: Prisma.BoolFieldUpdateOperationsInput | boolean;
   avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
-  authAccounts?: Prisma.AuthAccountUpdateManyWithoutUserNestedInput;
+  refreshToken?: Prisma.RefreshTokenUpdateOneWithoutUserNestedInput;
   subscriptions?: Prisma.SubscriptionUpdateManyWithoutUserNestedInput;
   projects?: Prisma.ProjectUpdateManyWithoutUserNestedInput;
   videos?: Prisma.VideoUpdateManyWithoutUserNestedInput;
@@ -806,11 +886,13 @@ export type UserUncheckedUpdateWithoutPaymentsInput = {
   email?: Prisma.StringFieldUpdateOperationsInput | string;
   name?: Prisma.StringFieldUpdateOperationsInput | string;
   password?: Prisma.StringFieldUpdateOperationsInput | string;
+  provider?: Prisma.EnumProviderFieldUpdateOperationsInput | $Enums.Provider;
   cpfCnpj?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  verified?: Prisma.BoolFieldUpdateOperationsInput | boolean;
   avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
-  authAccounts?: Prisma.AuthAccountUncheckedUpdateManyWithoutUserNestedInput;
+  refreshToken?: Prisma.RefreshTokenUncheckedUpdateOneWithoutUserNestedInput;
   subscriptions?: Prisma.SubscriptionUncheckedUpdateManyWithoutUserNestedInput;
   projects?: Prisma.ProjectUncheckedUpdateManyWithoutUserNestedInput;
   videos?: Prisma.VideoUncheckedUpdateManyWithoutUserNestedInput;
@@ -821,11 +903,13 @@ export type UserCreateWithoutProjectsInput = {
   email: string;
   name: string;
   password: string;
+  provider?: $Enums.Provider;
   cpfCnpj?: string | null;
+  verified?: boolean;
   avatarUrl?: string | null;
   createdAt?: Date | string;
   updatedAt?: Date | string;
-  authAccounts?: Prisma.AuthAccountCreateNestedManyWithoutUserInput;
+  refreshToken?: Prisma.RefreshTokenCreateNestedOneWithoutUserInput;
   subscriptions?: Prisma.SubscriptionCreateNestedManyWithoutUserInput;
   payments?: Prisma.PaymentCreateNestedManyWithoutUserInput;
   videos?: Prisma.VideoCreateNestedManyWithoutUserInput;
@@ -836,11 +920,13 @@ export type UserUncheckedCreateWithoutProjectsInput = {
   email: string;
   name: string;
   password: string;
+  provider?: $Enums.Provider;
   cpfCnpj?: string | null;
+  verified?: boolean;
   avatarUrl?: string | null;
   createdAt?: Date | string;
   updatedAt?: Date | string;
-  authAccounts?: Prisma.AuthAccountUncheckedCreateNestedManyWithoutUserInput;
+  refreshToken?: Prisma.RefreshTokenUncheckedCreateNestedOneWithoutUserInput;
   subscriptions?: Prisma.SubscriptionUncheckedCreateNestedManyWithoutUserInput;
   payments?: Prisma.PaymentUncheckedCreateNestedManyWithoutUserInput;
   videos?: Prisma.VideoUncheckedCreateNestedManyWithoutUserInput;
@@ -879,11 +965,13 @@ export type UserUpdateWithoutProjectsInput = {
   email?: Prisma.StringFieldUpdateOperationsInput | string;
   name?: Prisma.StringFieldUpdateOperationsInput | string;
   password?: Prisma.StringFieldUpdateOperationsInput | string;
+  provider?: Prisma.EnumProviderFieldUpdateOperationsInput | $Enums.Provider;
   cpfCnpj?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  verified?: Prisma.BoolFieldUpdateOperationsInput | boolean;
   avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
-  authAccounts?: Prisma.AuthAccountUpdateManyWithoutUserNestedInput;
+  refreshToken?: Prisma.RefreshTokenUpdateOneWithoutUserNestedInput;
   subscriptions?: Prisma.SubscriptionUpdateManyWithoutUserNestedInput;
   payments?: Prisma.PaymentUpdateManyWithoutUserNestedInput;
   videos?: Prisma.VideoUpdateManyWithoutUserNestedInput;
@@ -894,11 +982,13 @@ export type UserUncheckedUpdateWithoutProjectsInput = {
   email?: Prisma.StringFieldUpdateOperationsInput | string;
   name?: Prisma.StringFieldUpdateOperationsInput | string;
   password?: Prisma.StringFieldUpdateOperationsInput | string;
+  provider?: Prisma.EnumProviderFieldUpdateOperationsInput | $Enums.Provider;
   cpfCnpj?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  verified?: Prisma.BoolFieldUpdateOperationsInput | boolean;
   avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
-  authAccounts?: Prisma.AuthAccountUncheckedUpdateManyWithoutUserNestedInput;
+  refreshToken?: Prisma.RefreshTokenUncheckedUpdateOneWithoutUserNestedInput;
   subscriptions?: Prisma.SubscriptionUncheckedUpdateManyWithoutUserNestedInput;
   payments?: Prisma.PaymentUncheckedUpdateManyWithoutUserNestedInput;
   videos?: Prisma.VideoUncheckedUpdateManyWithoutUserNestedInput;
@@ -909,11 +999,13 @@ export type UserCreateWithoutVideosInput = {
   email: string;
   name: string;
   password: string;
+  provider?: $Enums.Provider;
   cpfCnpj?: string | null;
+  verified?: boolean;
   avatarUrl?: string | null;
   createdAt?: Date | string;
   updatedAt?: Date | string;
-  authAccounts?: Prisma.AuthAccountCreateNestedManyWithoutUserInput;
+  refreshToken?: Prisma.RefreshTokenCreateNestedOneWithoutUserInput;
   subscriptions?: Prisma.SubscriptionCreateNestedManyWithoutUserInput;
   payments?: Prisma.PaymentCreateNestedManyWithoutUserInput;
   projects?: Prisma.ProjectCreateNestedManyWithoutUserInput;
@@ -924,11 +1016,13 @@ export type UserUncheckedCreateWithoutVideosInput = {
   email: string;
   name: string;
   password: string;
+  provider?: $Enums.Provider;
   cpfCnpj?: string | null;
+  verified?: boolean;
   avatarUrl?: string | null;
   createdAt?: Date | string;
   updatedAt?: Date | string;
-  authAccounts?: Prisma.AuthAccountUncheckedCreateNestedManyWithoutUserInput;
+  refreshToken?: Prisma.RefreshTokenUncheckedCreateNestedOneWithoutUserInput;
   subscriptions?: Prisma.SubscriptionUncheckedCreateNestedManyWithoutUserInput;
   payments?: Prisma.PaymentUncheckedCreateNestedManyWithoutUserInput;
   projects?: Prisma.ProjectUncheckedCreateNestedManyWithoutUserInput;
@@ -967,11 +1061,13 @@ export type UserUpdateWithoutVideosInput = {
   email?: Prisma.StringFieldUpdateOperationsInput | string;
   name?: Prisma.StringFieldUpdateOperationsInput | string;
   password?: Prisma.StringFieldUpdateOperationsInput | string;
+  provider?: Prisma.EnumProviderFieldUpdateOperationsInput | $Enums.Provider;
   cpfCnpj?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  verified?: Prisma.BoolFieldUpdateOperationsInput | boolean;
   avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
-  authAccounts?: Prisma.AuthAccountUpdateManyWithoutUserNestedInput;
+  refreshToken?: Prisma.RefreshTokenUpdateOneWithoutUserNestedInput;
   subscriptions?: Prisma.SubscriptionUpdateManyWithoutUserNestedInput;
   payments?: Prisma.PaymentUpdateManyWithoutUserNestedInput;
   projects?: Prisma.ProjectUpdateManyWithoutUserNestedInput;
@@ -982,11 +1078,13 @@ export type UserUncheckedUpdateWithoutVideosInput = {
   email?: Prisma.StringFieldUpdateOperationsInput | string;
   name?: Prisma.StringFieldUpdateOperationsInput | string;
   password?: Prisma.StringFieldUpdateOperationsInput | string;
+  provider?: Prisma.EnumProviderFieldUpdateOperationsInput | $Enums.Provider;
   cpfCnpj?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  verified?: Prisma.BoolFieldUpdateOperationsInput | boolean;
   avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
-  authAccounts?: Prisma.AuthAccountUncheckedUpdateManyWithoutUserNestedInput;
+  refreshToken?: Prisma.RefreshTokenUncheckedUpdateOneWithoutUserNestedInput;
   subscriptions?: Prisma.SubscriptionUncheckedUpdateManyWithoutUserNestedInput;
   payments?: Prisma.PaymentUncheckedUpdateManyWithoutUserNestedInput;
   projects?: Prisma.ProjectUncheckedUpdateManyWithoutUserNestedInput;
@@ -997,7 +1095,6 @@ export type UserUncheckedUpdateWithoutVideosInput = {
  */
 
 export type UserCountOutputType = {
-  authAccounts: number;
   subscriptions: number;
   payments: number;
   projects: number;
@@ -1007,7 +1104,6 @@ export type UserCountOutputType = {
 export type UserCountOutputTypeSelect<
   ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs,
 > = {
-  authAccounts?: boolean | UserCountOutputTypeCountAuthAccountsArgs;
   subscriptions?: boolean | UserCountOutputTypeCountSubscriptionsArgs;
   payments?: boolean | UserCountOutputTypeCountPaymentsArgs;
   projects?: boolean | UserCountOutputTypeCountProjectsArgs;
@@ -1024,15 +1120,6 @@ export type UserCountOutputTypeDefaultArgs<
    * Select specific fields to fetch from the UserCountOutputType
    */
   select?: Prisma.UserCountOutputTypeSelect<ExtArgs> | null;
-};
-
-/**
- * UserCountOutputType without action
- */
-export type UserCountOutputTypeCountAuthAccountsArgs<
-  ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs,
-> = {
-  where?: Prisma.AuthAccountWhereInput;
 };
 
 /**
@@ -1079,11 +1166,13 @@ export type UserSelect<
     email?: boolean;
     name?: boolean;
     password?: boolean;
+    provider?: boolean;
     cpfCnpj?: boolean;
+    verified?: boolean;
     avatarUrl?: boolean;
     createdAt?: boolean;
     updatedAt?: boolean;
-    authAccounts?: boolean | Prisma.User$authAccountsArgs<ExtArgs>;
+    refreshToken?: boolean | Prisma.User$refreshTokenArgs<ExtArgs>;
     subscriptions?: boolean | Prisma.User$subscriptionsArgs<ExtArgs>;
     payments?: boolean | Prisma.User$paymentsArgs<ExtArgs>;
     projects?: boolean | Prisma.User$projectsArgs<ExtArgs>;
@@ -1101,7 +1190,9 @@ export type UserSelectCreateManyAndReturn<
     email?: boolean;
     name?: boolean;
     password?: boolean;
+    provider?: boolean;
     cpfCnpj?: boolean;
+    verified?: boolean;
     avatarUrl?: boolean;
     createdAt?: boolean;
     updatedAt?: boolean;
@@ -1117,7 +1208,9 @@ export type UserSelectUpdateManyAndReturn<
     email?: boolean;
     name?: boolean;
     password?: boolean;
+    provider?: boolean;
     cpfCnpj?: boolean;
+    verified?: boolean;
     avatarUrl?: boolean;
     createdAt?: boolean;
     updatedAt?: boolean;
@@ -1130,7 +1223,9 @@ export type UserSelectScalar = {
   email?: boolean;
   name?: boolean;
   password?: boolean;
+  provider?: boolean;
   cpfCnpj?: boolean;
+  verified?: boolean;
   avatarUrl?: boolean;
   createdAt?: boolean;
   updatedAt?: boolean;
@@ -1139,13 +1234,22 @@ export type UserSelectScalar = {
 export type UserOmit<
   ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs,
 > = runtime.Types.Extensions.GetOmit<
-  "id" | "email" | "name" | "password" | "cpfCnpj" | "avatarUrl" | "createdAt" | "updatedAt",
+  | "id"
+  | "email"
+  | "name"
+  | "password"
+  | "provider"
+  | "cpfCnpj"
+  | "verified"
+  | "avatarUrl"
+  | "createdAt"
+  | "updatedAt",
   ExtArgs["result"]["user"]
 >;
 export type UserInclude<
   ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs,
 > = {
-  authAccounts?: boolean | Prisma.User$authAccountsArgs<ExtArgs>;
+  refreshToken?: boolean | Prisma.User$refreshTokenArgs<ExtArgs>;
   subscriptions?: boolean | Prisma.User$subscriptionsArgs<ExtArgs>;
   payments?: boolean | Prisma.User$paymentsArgs<ExtArgs>;
   projects?: boolean | Prisma.User$projectsArgs<ExtArgs>;
@@ -1164,7 +1268,7 @@ export type $UserPayload<
 > = {
   name: "User";
   objects: {
-    authAccounts: Prisma.$AuthAccountPayload<ExtArgs>[];
+    refreshToken: Prisma.$RefreshTokenPayload<ExtArgs> | null;
     subscriptions: Prisma.$SubscriptionPayload<ExtArgs>[];
     payments: Prisma.$PaymentPayload<ExtArgs>[];
     projects: Prisma.$ProjectPayload<ExtArgs>[];
@@ -1176,7 +1280,9 @@ export type $UserPayload<
       email: string;
       name: string;
       password: string;
+      provider: $Enums.Provider;
       cpfCnpj: string | null;
+      verified: boolean;
       avatarUrl: string | null;
       createdAt: Date;
       updatedAt: Date;
@@ -1690,16 +1796,18 @@ export interface Prisma__UserClient<
   GlobalOmitOptions = {},
 > extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise";
-  authAccounts<T extends Prisma.User$authAccountsArgs<ExtArgs> = {}>(
-    args?: Prisma.Subset<T, Prisma.User$authAccountsArgs<ExtArgs>>,
-  ): Prisma.PrismaPromise<
-    | runtime.Types.Result.GetResult<
-        Prisma.$AuthAccountPayload<ExtArgs>,
-        T,
-        "findMany",
-        GlobalOmitOptions
-      >
-    | Null
+  refreshToken<T extends Prisma.User$refreshTokenArgs<ExtArgs> = {}>(
+    args?: Prisma.Subset<T, Prisma.User$refreshTokenArgs<ExtArgs>>,
+  ): Prisma.Prisma__RefreshTokenClient<
+    runtime.Types.Result.GetResult<
+      Prisma.$RefreshTokenPayload<ExtArgs>,
+      T,
+      "findUniqueOrThrow",
+      GlobalOmitOptions
+    > | null,
+    null,
+    ExtArgs,
+    GlobalOmitOptions
   >;
   subscriptions<T extends Prisma.User$subscriptionsArgs<ExtArgs> = {}>(
     args?: Prisma.Subset<T, Prisma.User$subscriptionsArgs<ExtArgs>>,
@@ -1780,7 +1888,9 @@ export interface UserFieldRefs {
   readonly email: Prisma.FieldRef<"User", "String">;
   readonly name: Prisma.FieldRef<"User", "String">;
   readonly password: Prisma.FieldRef<"User", "String">;
+  readonly provider: Prisma.FieldRef<"User", "Provider">;
   readonly cpfCnpj: Prisma.FieldRef<"User", "String">;
+  readonly verified: Prisma.FieldRef<"User", "Boolean">;
   readonly avatarUrl: Prisma.FieldRef<"User", "String">;
   readonly createdAt: Prisma.FieldRef<"User", "DateTime">;
   readonly updatedAt: Prisma.FieldRef<"User", "DateTime">;
@@ -2204,31 +2314,24 @@ export type UserDeleteManyArgs<
 };
 
 /**
- * User.authAccounts
+ * User.refreshToken
  */
-export type User$authAccountsArgs<
+export type User$refreshTokenArgs<
   ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs,
 > = {
   /**
-   * Select specific fields to fetch from the AuthAccount
+   * Select specific fields to fetch from the RefreshToken
    */
-  select?: Prisma.AuthAccountSelect<ExtArgs> | null;
+  select?: Prisma.RefreshTokenSelect<ExtArgs> | null;
   /**
-   * Omit specific fields from the AuthAccount
+   * Omit specific fields from the RefreshToken
    */
-  omit?: Prisma.AuthAccountOmit<ExtArgs> | null;
+  omit?: Prisma.RefreshTokenOmit<ExtArgs> | null;
   /**
    * Choose, which related nodes to fetch as well
    */
-  include?: Prisma.AuthAccountInclude<ExtArgs> | null;
-  where?: Prisma.AuthAccountWhereInput;
-  orderBy?:
-    | Prisma.AuthAccountOrderByWithRelationInput
-    | Prisma.AuthAccountOrderByWithRelationInput[];
-  cursor?: Prisma.AuthAccountWhereUniqueInput;
-  take?: number;
-  skip?: number;
-  distinct?: Prisma.AuthAccountScalarFieldEnum | Prisma.AuthAccountScalarFieldEnum[];
+  include?: Prisma.RefreshTokenInclude<ExtArgs> | null;
+  where?: Prisma.RefreshTokenWhereInput;
 };
 
 /**

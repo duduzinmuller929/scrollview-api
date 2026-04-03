@@ -22,10 +22,10 @@ export * from "./enums.js";
  */
 export type User = Prisma.UserModel;
 /**
- * Model AuthAccount
+ * Model RefreshToken
  *
  */
-export type AuthAccount = Prisma.AuthAccountModel;
+export type RefreshToken = Prisma.RefreshTokenModel;
 /**
  * Model Plan
  *

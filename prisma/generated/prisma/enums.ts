@@ -24,6 +24,15 @@ export const BillingCycle = {
 
 export type BillingCycle = (typeof BillingCycle)[keyof typeof BillingCycle];
 
+export const Provider = {
+  local: "local",
+  google: "google",
+  tiktok: "tiktok",
+  instagram: "instagram",
+} as const;
+
+export type Provider = (typeof Provider)[keyof typeof Provider];
+
 export const PaymentStatus = {
   pending: "pending",
   completed: "completed",
