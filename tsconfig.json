@@ -22,6 +22,6 @@
     "moduleDetection": "force",
     "skipLibCheck": true
   },
-  "include": ["src"],
+  "include": ["src", "prisma/db.ts"],
   "exclude": ["node_modules", "dist", "prisma/generated", "src/generated/prisma"]
 }
