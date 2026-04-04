@@ -11,7 +11,7 @@ export async function createUser(createUserParams: UserType) {
   return prisma.$transaction(async (tx) => {
     const freePlan = await tx.plan.findUnique({ where: { slug: PLAN_SLUG.free } });
     if (!freePlan) {
-      throw new Error("Free plan not found. Run `pnpm prisma db seed`.");
+      throw new Error("Free plan not found");
     }
 
     return tx.user.create({
@@ -42,7 +42,7 @@ export async function createUserAuthProvider(createUserAuthProviderParams: UserA
   return prisma.$transaction(async (tx) => {
     const freePlan = await tx.plan.findUnique({ where: { slug: PLAN_SLUG.free } });
     if (!freePlan) {
-      throw new Error("Free plan not found. Run `pnpm prisma db seed`.");
+      throw new Error("Free plan not found.");
     }
 
     return tx.user.create({
