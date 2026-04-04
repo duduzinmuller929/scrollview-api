@@ -1,6 +1,5 @@
 generator client {
-  provider = "prisma-client"
-  output   = "../src/generated/prisma"
+  provider = "prisma-client-js"
 }
 
 datasource db {
@@ -88,6 +87,7 @@ model Plan {
   maxProjects         Int      @map("max_projects")
   analyticsEnabled    Boolean  @map("analytics_enabled")
   schedulingEnabled   Boolean  @map("scheduling_enabled")
+  features            String[] @default([])
   createdAt           DateTime @default(now()) @map("created_at")
   updatedAt           DateTime @updatedAt @map("updated_at")
 
