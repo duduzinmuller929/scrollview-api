@@ -85,7 +85,6 @@ export async function saveRefreshToken(saveRefreshTokenParams: RefreshTokenType)
 
   return await prisma.refreshToken.create({
     data: {
-      id: saveRefreshTokenParams.id,
       tokenHash,
       userId: saveRefreshTokenParams.userId,
       expiresAt: saveRefreshTokenParams.expiresAt,

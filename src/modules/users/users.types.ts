@@ -17,10 +17,9 @@ export type UserAuthProviderType = {
 };
 
 export type RefreshTokenType = {
-  id: string;
   userId: string;
   token: string;
-  revoked: string;
+  revoked?: boolean;
   expiresAt: Date;
 };
 
