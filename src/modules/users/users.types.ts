@@ -10,6 +10,7 @@ export type UserType = {
 };
 
 export type UserAuthProviderType = {
+  id: string;
   name: string;
   email: string;
   provider: "google" | "instagram" | "tiktok";
@@ -17,14 +18,14 @@ export type UserAuthProviderType = {
 };
 
 export type RefreshTokenType = {
-  id: string;
   userId: string;
   token: string;
-  revoked: string;
+  revoked?: boolean;
   expiresAt: Date;
 };
 
 export type UpdateUserData = {
+  id: string;
   name?: string;
   email?: string;
   password?: string;

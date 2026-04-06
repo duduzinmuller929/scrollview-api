@@ -85,7 +85,6 @@ export async function saveRefreshToken(saveRefreshTokenParams: RefreshTokenType)
 
   return await prisma.refreshToken.create({
     data: {
-      id: saveRefreshTokenParams.id,
       tokenHash,
       userId: saveRefreshTokenParams.userId,
       expiresAt: saveRefreshTokenParams.expiresAt,
@@ -119,6 +118,13 @@ export async function isRefreshTokenValid(token: string) {
   });
 
   return result[0] ?? null;
+}
+
+export async function markUserAsVerified(userId: string) {
+  return await prisma.user.update({
+    where: { id: userId },
+    data: { verified: true },
+  });
 }
 
 export async function updateUser(
