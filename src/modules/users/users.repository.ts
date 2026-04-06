@@ -11,7 +11,7 @@ export async function createUser(createUserParams: UserType) {
   return prisma.$transaction(async (tx) => {
     const freePlan = await tx.plan.findUnique({ where: { slug: PLAN_SLUG.free } });
     if (!freePlan) {
-      throw new Error("Free plan not found. Run `pnpm prisma db seed`.");
+      throw new Error("Free plan not found");
     }
 
     return tx.user.create({
@@ -42,7 +42,7 @@ export async function createUserAuthProvider(createUserAuthProviderParams: UserA
   return prisma.$transaction(async (tx) => {
     const freePlan = await tx.plan.findUnique({ where: { slug: PLAN_SLUG.free } });
     if (!freePlan) {
-      throw new Error("Free plan not found. Run `pnpm prisma db seed`.");
+      throw new Error("Free plan not found.");
     }
 
     return tx.user.create({
@@ -85,7 +85,6 @@ export async function saveRefreshToken(saveRefreshTokenParams: RefreshTokenType)
 
   return await prisma.refreshToken.create({
     data: {
-      id: saveRefreshTokenParams.id,
       tokenHash,
       userId: saveRefreshTokenParams.userId,
       expiresAt: saveRefreshTokenParams.expiresAt,
@@ -119,6 +118,13 @@ export async function isRefreshTokenValid(token: string) {
   });
 
   return result[0] ?? null;
+}
+
+export async function markUserAsVerified(userId: string) {
+  return await prisma.user.update({
+    where: { id: userId },
+    data: { verified: true },
+  });
 }
 
 export async function updateUser(
