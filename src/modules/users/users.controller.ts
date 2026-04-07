@@ -23,11 +23,7 @@ import {
   uploadProfilePhoto,
   verifyUserEmail,
 } from "./users.service";
-
-type GetUserProfileBody = { id: string };
-type OAuthCallbackQuery = { code?: string; error?: string };
-type OAuthProvider = "google" | "instagram" | "tiktok";
-
+import type { GetUserProfileBody, OAuthCallbackQuery, OAuthProvider } from "./users.types";
 function getApiBaseUrl() {
   return process.env.API_BASE_URL || "http://localhost:8000";
 }
