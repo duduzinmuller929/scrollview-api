@@ -1,5 +1,4 @@
 import argon2 from "argon2";
-import type { FastifyInstance } from "fastify";
 import jwt from "jsonwebtoken";
 
 import { generateAccessToken, generateRefreshToken } from "../../adapters/jwt";
@@ -33,7 +32,7 @@ import {
 } from "./users.repository";
 import type { UpdateUserData, UserAuthProviderType, UserType } from "./users.types";
 
-export async function registerUser(_app: FastifyInstance, createUserParams: UserType) {
+export async function registerUser(createUserParams: UserType) {
   const existingUser = await findUserByEmail(createUserParams.email);
 
   if (existingUser) {
@@ -74,7 +73,7 @@ export async function verifyUserEmail(userId: string) {
   await markUserAsVerified(userId);
 }
 
-export async function loginUser(_app: FastifyInstance, email: string, password: string) {
+export async function loginUser(email: string, password: string) {
   const user = await findUserByEmail(email);
   if (!user) throw new UserNotFoundLogin();
 
@@ -99,13 +98,13 @@ export async function loginUser(_app: FastifyInstance, email: string, password: 
   return { user, accessToken, refreshToken };
 }
 
-export async function logoutUser(_app: FastifyInstance, userId: string, refreshToken?: string) {
+export async function logoutUser(userId: string, refreshToken?: string) {
   if (refreshToken) {
     await revokeRefreshToken(refreshToken);
   }
 }
 
-export async function refreshAccessToken(_app: FastifyInstance, oldRefreshToken: string) {
+export async function refreshAccessToken(oldRefreshToken: string) {
   try {
     const decoded = jwt.verify(oldRefreshToken, process.env.JWT_SECRET!) as {
       id: string;
@@ -147,7 +146,7 @@ export async function getUserProfile(userId: string) {
   } as UserType;
 }
 
-export async function updateUserService(_app: FastifyInstance, data: UpdateUserData) {
+export async function updateUserService(data: UpdateUserData) {
   const user = await findUserById(data.id);
   if (!user) throw new UserNotFoundError(data.id);
 
@@ -157,11 +156,7 @@ export async function updateUserService(_app: FastifyInstance, data: UpdateUserD
   return updatedUser;
 }
 
-export async function deleteUserService(
-  _app: FastifyInstance,
-  targetUserId: string,
-  refreshToken?: string,
-) {
+export async function deleteUserService(targetUserId: string, refreshToken?: string) {
   const targetUser = await findUserById(targetUserId);
   if (!targetUser) throw new UserNotFoundError(targetUserId);
 
@@ -199,9 +194,8 @@ export async function uploadProfilePhoto(userId: string, fileBuffer: Buffer, fil
 }
 
 export async function registerOrLoginOAuthUser(
-  _app: FastifyInstance,
   createUserAuthProviderParams: UserAuthProviderType,
-  data: UpdateUserData,
+  data: Omit<UpdateUserData, "id">,
 ) {
   const user = await findUserByEmail(createUserAuthProviderParams.email);
 
