@@ -9,6 +9,10 @@ export type UserType = {
   createdAt: Date;
 };
 
+export type GetUserProfileBody = { id: string };
+export type OAuthCallbackQuery = { code?: string; error?: string };
+export type OAuthProvider = "google" | "instagram" | "tiktok";
+
 export type UserAuthProviderType = {
   id: string;
   name: string;
