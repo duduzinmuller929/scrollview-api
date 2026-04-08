@@ -1,4 +1,4 @@
-import { z } from "zod";
+import { z } from "zod/v4";
 
 export const registerSchema = z.object({
   name: z.string().trim().min(1, {
@@ -33,6 +33,14 @@ export const loginSchema = z.object({
   }),
 });
 
+export const refreshTokenSchema = z.object({
+  refreshToken: z.string(),
+});
+
+export const verifyEmailQuerySchema = z.object({
+  token: z.string(),
+});
+
 export const userIdSchema = z.object({
   id: z.uuid(),
 });
@@ -54,3 +62,5 @@ export const updateUserSchema = z.object({
     message: "A senha deve ter no miníno 8 caracteres.",
   }),
 });
+
+export const updateUserBodySchema = updateUserSchema.partial();
