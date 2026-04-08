@@ -1,6 +1,7 @@
 import crypto from "crypto";
 import type { FastifyReply, FastifyRequest } from "fastify";
 
+import { verifyEmailVerificationToken } from "../../utils/email-verification";
 import {
   badRequest,
   created,
@@ -10,7 +11,13 @@ import {
   unauthorized,
 } from "../../utils/https";
 import { findUserByEmail } from "./users.repository";
-import { loginSchema, registerSchema, updateUserSchema, userIdSchema } from "./users.schemas";
+import {
+  loginSchema,
+  registerSchema,
+  updateUserSchema,
+  userIdSchema,
+  verifyEmailQuerySchema,
+} from "./users.schemas";
 import {
   deleteUserService,
   getUserProfile,
@@ -192,17 +199,23 @@ export async function createUserController(req: FastifyRequest, reply: FastifyRe
 }
 
 export async function verifyUserEmailController(
-  req: FastifyRequest<{ Body: GetUserProfileBody }>,
+  req: FastifyRequest<{ Querystring: { token: string } }>,
   reply: FastifyReply,
 ) {
   try {
-    const userId = req.body.id;
-    if (!userId) return unauthorized(reply, { message: "ID do usuário não encontrado" });
+    const { token } = verifyEmailQuerySchema.parse(req.query);
+    const { userId } = verifyEmailVerificationToken(token);
 
     const user = await verifyUserEmail(userId);
 
     return ok(reply, { message: "Email verificado com sucesso", user });
   } catch (error) {
+    if (
+      error instanceof Error &&
+      (error.name === "ZodError" || error.name === "JsonWebTokenError")
+    ) {
+      return badRequest(reply, { message: "Token inválido ou expirado" });
+    }
     console.error(error);
     return internalServerError(reply);
   }
