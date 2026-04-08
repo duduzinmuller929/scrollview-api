@@ -57,7 +57,7 @@ export async function sendVerificationEmail(email: string, token: string) {
     await transporter.sendMail({
       from: `"ScrollFeed" <${process.env.SMTP_USER}>`,
       to: email,
-      subject: "Verifique seu e-mail",
+      subject: "Confirme seu e-mail para acessar o ScrollFeed",
       html: html,
     });
     console.log(`Email de verificação enviado para: ${email}`);

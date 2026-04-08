@@ -83,11 +83,18 @@ export async function findUserById(id: string) {
 export async function saveRefreshToken(saveRefreshTokenParams: RefreshTokenType) {
   const tokenHash = crypto.createHash("sha256").update(saveRefreshTokenParams.token).digest("hex");
 
-  return await prisma.refreshToken.create({
-    data: {
+  return await prisma.refreshToken.upsert({
+    where: { userId: saveRefreshTokenParams.userId },
+    update: {
+      tokenHash,
+      expiresAt: saveRefreshTokenParams.expiresAt,
+      revoked: false,
+    },
+    create: {
       tokenHash,
       userId: saveRefreshTokenParams.userId,
       expiresAt: saveRefreshTokenParams.expiresAt,
+      revoked: false,
     },
   });
 }

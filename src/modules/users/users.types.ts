@@ -30,9 +30,9 @@ export type RefreshTokenType = {
 
 export type UpdateUserData = {
   id: string;
-  name?: string;
-  email?: string;
-  password?: string;
+  name?: string | undefined;
+  email?: string | undefined;
+  password?: string | undefined;
   avatarUrl?: string | null;
   verified?: boolean;
   cpfCnpj?: string | null;
