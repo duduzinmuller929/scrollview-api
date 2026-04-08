@@ -30,7 +30,7 @@ import {
   uploadProfilePhoto,
   verifyUserEmail,
 } from "./users.service";
-import type { GetUserProfileBody, OAuthCallbackQuery, OAuthProvider } from "./users.types";
+import type { OAuthCallbackQuery, OAuthProvider } from "./users.types";
 function getApiBaseUrl() {
   return process.env.API_BASE_URL;
 }
@@ -279,16 +279,18 @@ export async function loginUserController(req: FastifyRequest, reply: FastifyRep
   }
 }
 
-export async function logoutUserController(
-  req: FastifyRequest<{ Body: GetUserProfileBody }>,
-  reply: FastifyReply,
-) {
+export async function logoutUserController(req: FastifyRequest, reply: FastifyReply) {
   try {
-    const userId = req.body.id;
+    const { refresh_token: refreshToken } = req.cookies || {};
+    const { id: userId } = userIdSchema.parse(req.user);
     if (!userId) return unauthorized(reply, { message: "ID do usuário não encontrado" });
 
-    const user = await logoutUser(userId);
-    return ok(reply, { message: "Logout realizado com sucesso", user });
+    await logoutUser(userId, refreshToken);
+
+    reply.clearCookie("auth_token", { path: "/" });
+    reply.clearCookie("refresh_token", { path: "/" });
+
+    return ok(reply, { message: "Logout realizado com sucesso" });
   } catch (error) {
     console.error(error);
     return internalServerError(reply);
