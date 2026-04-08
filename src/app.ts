@@ -4,12 +4,20 @@ import fastifyMultipart from "@fastify/multipart";
 import swagger from "@fastify/swagger";
 import swaggerUI from "@fastify/swagger-ui";
 import Fastify from "fastify";
-import type { ZodTypeProvider } from "fastify-type-provider-zod";
+import {
+  jsonSchemaTransform,
+  serializerCompiler,
+  validatorCompiler,
+  type ZodTypeProvider,
+} from "fastify-type-provider-zod";
 
+import { userRoutes } from "./modules/users/users.routes";
 import dbPlugin from "./plugins/db";
 
 export const buildApp = async () => {
   const app = Fastify({ logger: true }).withTypeProvider<ZodTypeProvider>();
+  app.setValidatorCompiler(validatorCompiler);
+  app.setSerializerCompiler(serializerCompiler);
 
   await app.register(swagger, {
     openapi: {
@@ -20,6 +28,7 @@ export const buildApp = async () => {
       },
       servers: [{ url: "http://localhost:8000" }],
     },
+    transform: jsonSchemaTransform,
     hideUntagged: false,
   });
 
@@ -58,6 +67,8 @@ export const buildApp = async () => {
       return { message: "Hello world API FUNCIONANDO" };
     },
   );
+
+  await app.register(userRoutes, { prefix: "/api" });
 
   return app;
 };
