@@ -25,7 +25,7 @@ import {
 } from "./users.service";
 import type { GetUserProfileBody, OAuthCallbackQuery, OAuthProvider } from "./users.types";
 function getApiBaseUrl() {
-  return process.env.API_BASE_URL || "http://localhost:8000";
+  return process.env.API_BASE_URL;
 }
 
 function setAuthCookies(reply: FastifyReply, accessToken: string, refreshToken: string) {
@@ -208,12 +208,9 @@ export async function verifyUserEmailController(
   }
 }
 
-export async function getUserProfileController(
-  req: FastifyRequest<{ Body: GetUserProfileBody }>,
-  reply: FastifyReply,
-) {
+export async function getUserProfileController(req: FastifyRequest, reply: FastifyReply) {
   try {
-    const userId = req.body.id;
+    const { id: userId } = userIdSchema.parse(req.user);
     if (!userId) return unauthorized(reply, { message: "ID do usuário não encontrado" });
 
     const user = await getUserProfile(userId);
