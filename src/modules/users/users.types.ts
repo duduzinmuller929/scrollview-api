@@ -35,6 +35,6 @@ export type UpdateUserData = {
   password?: string | undefined;
   avatarUrl?: string | null;
   verified?: boolean;
-  cpfCnpj?: string | null;
+  cpfCnpj?: string | undefined;
   createdAt?: Date;
 };
