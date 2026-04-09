@@ -1,3 +1,4 @@
+import type { Prisma } from "@prisma/client";
 import argon2 from "argon2";
 import jwt from "jsonwebtoken";
 
@@ -150,7 +151,7 @@ export async function updateUserService(data: UpdateUserData) {
   const user = await findUserById(data.id);
   if (!user) throw new UserNotFoundError(data.id);
 
-  const updatedUser = await updateUser(user.id, data);
+  const updatedUser = await updateUser(user.id, data as Partial<Prisma.UserUpdateInput>);
   if (!updatedUser) throw new UserNotUpdatedError(user.id);
 
   return updatedUser;
@@ -203,7 +204,7 @@ export async function registerOrLoginOAuthUser(
     const userDb = await createUserAuthProvider(createUserAuthProviderParams);
     if (!userDb) throw new UserNotCreatedError();
 
-    const updatedUser = await updateUser(userDb.id, data);
+    const updatedUser = await updateUser(userDb.id, data as Partial<Prisma.UserUpdateInput>);
     if (!updatedUser) throw new FreePlanAssignmentError();
   } else {
     if (!user.verified) {
