@@ -1,5 +1,6 @@
 import crypto from "crypto";
 import type { FastifyReply, FastifyRequest } from "fastify";
+import { ZodError } from "zod";
 
 import { verifyEmailVerificationToken } from "../../utils/email-verification";
 import {
@@ -10,6 +11,13 @@ import {
   ok,
   unauthorized,
 } from "../../utils/https";
+import {
+  EmailAlreadyInUseError,
+  InvalidCredentialsError,
+  UserNotCreatedError,
+  UserNotFoundError,
+  UserNotFoundLogin,
+} from "./users.errors";
 import { findUserByEmail } from "./users.repository";
 import {
   loginSchema,
@@ -194,6 +202,15 @@ export async function createUserController(req: FastifyRequest, reply: FastifyRe
     return created(reply, { message: "Conta criada com sucesso", user });
   } catch (error) {
     console.error(error);
+    if (error instanceof ZodError) {
+      return badRequest(reply, error.issues[0]?.message);
+    }
+    if (error instanceof EmailAlreadyInUseError) {
+      return badRequest(reply, error.message);
+    }
+    if (error instanceof UserNotCreatedError) {
+      return badRequest(reply, error.message);
+    }
     return internalServerError(reply);
   }
 }
@@ -232,6 +249,9 @@ export async function getUserProfileController(req: FastifyRequest, reply: Fasti
     return { user };
   } catch (error) {
     console.error(error);
+    if (error instanceof UserNotFoundError) {
+      return badRequest(reply, error.message);
+    }
     return internalServerError(reply);
   }
 }
@@ -275,6 +295,15 @@ export async function loginUserController(req: FastifyRequest, reply: FastifyRep
     });
   } catch (error) {
     console.error(error);
+    if (error instanceof ZodError) {
+      return badRequest(reply, error.issues[0]?.message);
+    }
+    if (error instanceof InvalidCredentialsError) {
+      return badRequest(reply, error.message);
+    }
+    if (error instanceof UserNotFoundLogin) {
+      return badRequest(reply, error.message);
+    }
     return internalServerError(reply);
   }
 }
